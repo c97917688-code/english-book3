@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#1F3864">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="كتابي Primary 6">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كتابي التفاعلي — Primary 6 English</title>
+<style>
+  :root {
+    --ink: #1F3864;
+    --teal: #0097A7; --teal-bg: #E0F7FA;
+    --green: #388E3C; --green-bg: #E8F5E9;
+    --purple: #6A1B9A; --purple-bg: #F3E5F5;
+    --gold: #BF8F00; --gold-bg: #FFF8E1;
+    --bg: #F4F6FA;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    direction: rtl;
+  }
+  .topbar {
+    background: var(--ink);
+    color: #fff;
+    padding: 26px 20px;
+    text-align: center;
+  }
+  .topbar h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+  }
+  .topbar p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.85;
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+  .unit-card {
+    background: #fff;
+    border: 1px solid #E2E7F0;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(20,30,60,0.06);
+  }
+  .unit-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .unit-head:hover { background: #FAFBFD; }
+  .unit-num {
+    background: var(--teal);
+    color: #fff;
+    font-weight: 800;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .unit-titles { flex: 1; }
+  .unit-titles .en { font-weight: 800; font-size: 16px; }
+  .unit-titles .ar { font-size: 13px; color: #66708A; margin-top: 2px; }
+  .chevron {
+    font-size: 13px;
+    color: #99A2B8;
+    transition: transform 0.2s ease;
+  }
+  .unit-card.open .chevron { transform: rotate(180deg); }
+  .lessons {
+    display: none;
+    border-top: 1px solid #EEF1F7;
+  }
+  .unit-card.open .lessons { display: block; }
+  .lesson-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 22px;
+    border-bottom: 1px solid #F3F5FA;
+    font-size: 14px;
+  }
+  .lesson-row:last-child { border-bottom: none; }
+  .lesson-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--purple-bg);
+    color: var(--purple);
+    font-weight: 800;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .lesson-name { flex: 1; }
+  .lesson-name .skill-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 8px;
+    background: var(--gold-bg);
+    color: var(--gold);
+  }
+  .lesson-link {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 18px;
+    background: var(--teal);
+    color: #fff;
+    white-space: nowrap;
+  }
+  .lesson-link:hover { opacity: 0.9; }
+  .lesson-link.disabled {
+    background: #EDEFF4;
+    color: #A6AEC0;
+    pointer-events: none;
+  }
+  .legend {
+    text-align: center;
+    font-size: 12px;
+    color: #8a93a6;
+    margin: 26px 0 0;
+  }
+  .legend span {
+    display: inline-block;
+    margin: 0 8px;
+  }
+  .dot {
+    display: inline-block;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <h1>📘 كتابي التفاعلي — Primary 6 English</h1>
+    <p>الترم الأول • اضغط على أي وحدة لعرض دروسها</p>
+  </div>
+
+  <div class="wrap" id="units-wrap"></div>
+
+  <p class="legend">
+    <span><span class="dot" style="background:var(--teal);"></span>متاح الآن</span>
+    <span><span class="dot" style="background:#cfd4e0;"></span>قريبًا</span>
+  </p>
+
+<script>
+const UNITS = [
+  {
+    num: 1, en: "Unit 1: Amazing Places in Egypt", ar: "أماكن مذهلة في مصر",
+    lessons: [
+      { num: 1, name: "A Day in Egypt", skill: "Listening", href: "units/unit1-lesson1.html", available: true },
+      { num: 2, name: "The Beauty of Ras Mohamed", skill: "Reading", href: "units/unit1-lesson2.html", available: true },
+      { num: 3, name: "Around Egypt", skill: "Listening", href: "units/unit1-lesson3.html", available: true },
+      { num: 4, name: "A Day in My School", skill: "Writing", href: "units/unit1-lesson4.html", available: true },
+      { num: 5, name: "Think and Create", skill: "Project", href: "units/unit1-lesson5.html", available: true },
+    ],
+  },
+  { num: 2, en: "Unit 2: Our Nature", ar: "طبيعتنا", lessons: [
+    { num: 1, name: "Caring For Plants",              skill: "Listening", href: "units/unit2-lesson1.html", available: true  },
+    { num: 2, name: "How's The Weather in Your City?",skill: "Reading",   href: "#",                        available: false },
+    { num: 3, name: "The Wonderful Nile River",       skill: "Reading",   href: "#",                        available: false },
+    { num: 4, name: "Unforgettable Trip to Wadi El Rayan", skill: "Reading", href: "#",                     available: false },
+    { num: 5, name: "Think and Create",               skill: "Project",   href: "#",                        available: false },
+  ]},
+  { num: 3, en: "Unit 3: Community Builders", ar: "بناة المجتمع", lessons: placeholderLessons() },
+  { num: 4, en: "Unit 4: Resources Around Us", ar: "الموارد من حولنا", lessons: placeholderLessons() },
+  { num: 5, en: "Unit 5: Made in Egypt", ar: "صنع في مصر", lessons: placeholderLessons() },
+  { num: 6, en: "Unit 6: The Water Savers", ar: "حماة المياه", lessons: placeholderLessons() },
+];
+
+function placeholderLessons() {
+  return [1, 2, 3, 4, 5].map(n => ({ num: n, name: "—", skill: "—", href: "#", available: false }));
+}
+
+const wrap = document.getElementById('units-wrap');
+
+UNITS.forEach((unit, idx) => {
+  const card = document.createElement('div');
+  card.className = 'unit-card';
+
+  const head = document.createElement('div');
+  head.className = 'unit-head';
+  head.innerHTML = `
+    <div class="unit-num">${unit.num}</div>
+    <div class="unit-titles">
+      <div class="en">${unit.en}</div>
+      <div class="ar">${unit.ar}</div>
+    </div>
+    <div class="chevron">▼</div>
+  `;
+  head.addEventListener('click', () => card.classList.toggle('open'));
+
+  const lessonsDiv = document.createElement('div');
+  lessonsDiv.className = 'lessons';
+  unit.lessons.forEach(lesson => {
+    const row = document.createElement('div');
+    row.className = 'lesson-row';
+    row.innerHTML = `
+      <div class="lesson-num">${lesson.num}</div>
+      <div class="lesson-name">
+        ${lesson.skill !== '—' ? `<span class="skill-tag">${lesson.skill}</span>` : ''}
+        ${lesson.name}
+      </div>
+      <a class="lesson-link ${lesson.available ? '' : 'disabled'}" href="${lesson.href}">
+        ${lesson.available ? 'افتح الدرس' : 'قريبًا'}
+      </a>
+    `;
+    lessonsDiv.appendChild(row);
+  });
+
+  card.appendChild(head);
+  card.appendChild(lessonsDiv);
+  wrap.appendChild(card);
+
+  if (idx === 0) card.classList.add('open');
+});
+</script>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js')
+      .then(function(reg) { console.log('SW registered:', reg.scope); })
+      .catch(function(err) { console.log('SW error:', err); });
+  });
+}
+</script>
+</body>
+</html>

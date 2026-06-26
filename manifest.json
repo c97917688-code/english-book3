@@ -1,0 +1,26 @@
+{
+  "name": "كتابي التفاعلي — Primary 6 English",
+  "short_name": "كتابي Primary 6",
+  "description": "الكتاب الإلكتروني التفاعلي للغة الإنجليزية — الصف السادس الابتدائي",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1F3864",
+  "theme_color": "#1F3864",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
